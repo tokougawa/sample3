@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hilary Homaii — Career Launch Platform</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+:root{
+  --p:#5B4FE8;--p2:#4338CA;--pl:#EEF0FD;--pm:#A5A0F5;
+  --g:#059669;--gl:#ECFDF5;--gd:#047857;
+  --o:#D97706;--ol:#FFFBEB;
+  --r:#DC2626;--rl:#FEF2F2;
+  --b:#2563EB;--bl:#EFF6FF;
+  --t:#111827;--t2:#374151;--t3:#6B7280;--t4:#9CA3AF;
+  --bg:#F8F7FF;--white:#fff;--bdr:#E5E7EB;--bdrm:#D1D5DB;
+  --sans:'Inter',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--bg);color:var(--t);font-size:14px}
+.app{display:grid;grid-template-rows:58px 1fr;height:100vh;overflow:hidden}
+
+/* NAV */
+.nav{background:var(--white);border-bottom:1px solid var(--bdr);display:flex;align-items:center;padding:0 20px;gap:6px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.nav-brand{display:flex;align-items:center;gap:10px;margin-right:8px}
+.nav-avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--p),var(--g));display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:700;flex-shrink:0}
+.nav-name{font-size:14px;font-weight:700;color:var(--t)}
+.nav-title{font-size:11px;color:var(--t3)}
+.nav-sep{width:1px;height:22px;background:var(--bdr);margin:0 6px}
+.nav-tabs{display:flex;gap:2px}
+.nav-tab{padding:6px 12px;border-radius:7px;font-size:12px;font-weight:500;cursor:pointer;color:var(--t3);border:none;background:transparent;font-family:var(--sans);transition:all .13s;white-space:nowrap}
+.nav-tab:hover{background:var(--bg);color:var(--t2)}
+.nav-tab.on{background:var(--pl);color:var(--p);font-weight:600}
+.nav-right{margin-left:auto;display:flex;gap:6px;align-items:center}
+.btn{padding:7px 14px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;font-family:var(--sans);border:1px solid;transition:all .13s;display:inline-flex;align-items:center;gap:5px}
+.btn-p{background:var(--p);border-color:var(--p2);color:#fff}
+.btn-p:hover{background:var(--p2)}
+.btn-o{background:var(--white);border-color:var(--bdrm);color:var(--t2)}
+.btn-o:hover{background:var(--bg)}
+.btn-g{background:var(--g);border-color:var(--gd);color:#fff}
+.btn-g:hover{background:var(--gd)}
+
+/* MAIN */
+.main{overflow:hidden;display:grid;grid-template-columns:240px 1fr}
+
+/* SIDEBAR */
+.sidebar{background:var(--white);border-right:1px solid var(--bdr);overflow-y:auto;padding:14px 8px}
+.sb-section{margin-bottom:18px}
+.sb-section-title{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:var(--t4);padding:4px 10px;margin-bottom:4px}
+.sb-item{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:8px;cursor:pointer;color:var(--t3);font-size:13px;font-weight:400;transition:all .13s;border:1.5px solid transparent}
+.sb-item:hover{background:var(--bg);color:var(--t2)}
+.sb-item.on{background:var(--pl);color:var(--p);font-weight:600;border-color:rgba(91,79,232,.15)}
+.sb-icon{font-size:14px;width:18px;text-align:center;flex-shrink:0}
+.sb-badge{font-size:9px;padding:1px 5px;border-radius:4px;font-weight:700;margin-left:auto}
+.sb-badge-r{background:var(--r);color:#fff}
+.sb-badge-g{background:var(--g);color:#fff}
+.sb-badge-o{background:var(--o);color:#fff}
+.progress-card{background:linear-gradient(135deg,var(--p),#7C3AED);border-radius:10px;padding:12px;margin-bottom:6px;color:#fff}
+.pc-label{font-size:10px;opacity:.75;margin-bottom:4px}
+.pc-pct{font-size:22px;font-weight:700;margin-bottom:6px}
+.pc-bar{height:4px;background:rgba(255,255,255,.25);border-radius:2px;overflow:hidden}
+.pc-fill{height:100%;background:#fff;border-radius:2px;transition:width .4s}
+.pc-tasks{font-size:10px;opacity:.75;margin-top:4px}
+
+/* CONTENT */
+.content{overflow-y:auto;padding:20px}
+.page{display:none}
+.page.on{display:block}
+
+/* CARDS GRID */
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.card{background:var(--white);border:1px solid var(--bdr);border-radius:12px;padding:16px;transition:box-shadow .15s}
+.card:hover{box-shadow:0 2px 12px rgba(0,0,0,.07)}
+.card.accent-p{border-left:4px solid var(--p)}
+.card.accent-g{border-left:4px solid var(--g)}
+.card.accent-o{border-left:4px solid var(--o)}
+.card.accent-b{border-left:4px solid var(--b)}
+.card.accent-r{border-left:4px solid var(--r)}
+
+/* PAGE HEADERS */
+.page-header{margin-bottom:20px}
+.page-title{font-size:22px;font-weight:700;color:var(--t);letter-spacing:-.3px;margin-bottom:4px}
+.page-sub{font-size:13px;color:var(--t3);line-height:1.5}
+.section-title{font-size:15px;font-weight:600;color:var(--t);margin-bottom:10px}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,#5B4FE8 0%,#7C3AED 50%,#059669 100%);border-radius:14px;padding:28px;color:#fff;margin-bottom:18px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-40px;right:-40px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.06)}
+.hero::after{content:'';position:absolute;bottom:-30px;left:20%;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.04)}
+.hero-eyebrow{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;opacity:.75;margin-bottom:8px}
+.hero-title{font-size:clamp(20px,3vw,28px);font-weight:800;letter-spacing:-.5px;margin-bottom:8px;line-height:1.2;position:relative}
+.hero-sub{font-size:14px;opacity:.82;max-width:520px;line-height:1.65;margin-bottom:18px;position:relative}
+.hero-stats{display:flex;gap:20px;flex-wrap:wrap;position:relative}
+.hero-stat{text-align:center}
+.hero-stat-num{font-size:24px;font-weight:700}
+.hero-stat-lbl{font-size:10px;opacity:.65;text-transform:uppercase;letter-spacing:.5px}
+
+/* JOB CARDS */
+.job-card{background:var(--white);border:1.5px solid var(--bdr);border-radius:12px;padding:16px;margin-bottom:10px;transition:all .15s;cursor:pointer}
+.job-card:hover{border-color:var(--pm);box-shadow:0 2px 10px rgba(91,79,232,.08)}
+.job-card.applied{border-color:var(--g);background:#FAFFFE}
+.job-card.saved{border-color:var(--o);background:#FFFDF5}
+.jc-top{display:flex;align-items:flex-start;gap:12px;margin-bottom:10px}
+.jc-logo{width:40px;height:40px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;border:1px solid var(--bdr)}
+.jc-title{font-size:15px;font-weight:600;color:var(--t);margin-bottom:2px}
+.jc-company{font-size:13px;color:var(--t3)}
+.jc-tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px}
+.tag{font-size:10px;padding:2px 8px;border-radius:5px;font-weight:600}
+.tag-p{background:var(--pl);color:var(--p)}
+.tag-g{background:var(--gl);color:var(--gd)}
+.tag-o{background:var(--ol);color:var(--o)}
+.tag-b{background:var(--bl);color:var(--b)}
+.tag-gray{background:var(--bg);color:var(--t3);border:1px solid var(--bdr)}
+.jc-salary{font-size:14px;font-weight:700;color:var(--g)}
+.jc-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:10px;padding-top:10px;border-top:1px solid var(--bdr)}
+.jc-meta{font-size:11px;color:var(--t4);display:flex;gap:10px}
+.jc-actions{display:flex;gap:5px}
+.btn-xs{padding:4px 10px;border-radius:6px;font-size:11px;font-weight:600;cursor:pointer;font-family:var(--sans);border:1px solid;transition:all .12s}
+.btn-xs-p{background:var(--p);border-color:var(--p2);color:#fff}
+.btn-xs-o{background:var(--white);border-color:var(--bdrm);color:var(--t2)}
+.btn-xs-g{background:var(--g);border-color:var(--gd);color:#fff}
+
+/* SALARY BARS */
+.salary-bar-wrap{margin:8px 0}
+.salary-bar-label{display:flex;justify-content:space-between;font-size:12px;color:var(--t3);margin-bottom:4px}
+.salary-bar{height:7px;background:var(--bg);border-radius:4px;overflow:hidden}
+.salary-fill{height:100%;border-radius:4px;transition:width .6s ease}
+
+/* PITCH CARDS */
+.pitch-box{background:var(--pl);border-left:4px solid var(--p);border-radius:0 10px 10px 0;padding:14px 16px;margin:12px 0;font-size:13px;line-height:1.75;color:#3730A3}
+.pitch-highlight{background:rgba(91,79,232,.12);border-radius:3px;padding:1px 5px;font-weight:600}
+
+/* CHECKLIST */
+.checklist{list-style:none}
+.cl-item{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid var(--bdr);cursor:pointer}
+.cl-item:last-child{border:none}
+.cl-box{width:20px;height:20px;min-width:20px;border-radius:5px;border:2px solid var(--bdrm);display:flex;align-items:center;justify-content:center;transition:all .2s;flex-shrink:0;margin-top:1px}
+.cl-box.done{background:var(--g);border-color:var(--g);color:#fff;font-size:11px}
+.cl-text{font-size:13px;color:var(--t2);line-height:1.5;flex:1}
+.cl-item.done .cl-text{text-decoration:line-through;color:var(--t4)}
+.cl-week{font-size:10px;color:var(--t4);white-space:nowrap;margin-top:2px}
+
+/* SALARY CALC */
+.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.calc-panel{background:var(--white);border:1px solid var(--bdr);border-radius:12px;padding:16px}
+.range-group{margin-bottom:14px}
+.range-label{font-size:12px;font-weight:500;color:var(--t2);display:flex;justify-content:space-between;margin-bottom:5px}
+.range-val{color:var(--p);font-weight:700}
+input[type=range]{width:100%;accent-color:var(--p);cursor:pointer}
+.income-total{background:var(--pl);border-radius:10px;padding:16px;text-align:center;margin-top:10px}
+.income-big{font-size:28px;font-weight:800;color:var(--p)}
+.income-sub{font-size:11px;color:var(--pm);margin-top:2px}
+.income-rows{margin-top:12px}
+.ir{display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-bottom:1px solid var(--bdr)}
+.ir:last-child{border:none;font-weight:700;font-size:13px;color:var(--t)}
+
+/* PLATFORM CARDS */
+.platform-card{background:var(--white);border:1px solid var(--bdr);border-radius:12px;padding:16px;text-align:center}
+.platform-icon{font-size:28px;margin-bottom:8px}
+.platform-name{font-size:14px;font-weight:700;color:var(--t);margin-bottom:4px}
+.platform-desc{font-size:12px;color:var(--t3);margin-bottom:10px;line-height:1.5}
+.platform-link{font-size:11px;color:var(--p);font-weight:600;text-decoration:none;cursor:pointer}
+
+/* SCRIPT CARDS */
+.script-card{background:var(--white);border:1px solid var(--bdr);border-radius:12px;overflow:hidden;margin-bottom:10px}
+.sc-header{padding:10px 14px;border-bottom:1px solid var(--bdr);display:flex;align-items:center;gap:8px;background:var(--bg)}
+.sc-header-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;padding:2px 7px;border-radius:4px}
+.sc-header-title{font-size:13px;font-weight:600;color:var(--t)}
+.sc-body{padding:14px;font-size:13px;line-height:1.8;color:var(--t2)}
+.sc-body em{font-style:normal;color:var(--p);font-weight:600}
+.sc-body strong{color:var(--t)}
+
+/* INSIGHT BOX */
+.insight{border-radius:10px;padding:12px 14px;margin:10px 0;font-size:13px;line-height:1.65;display:flex;gap:10px}
+.insight-g{background:var(--gl);color:var(--gd);border-left:3px solid var(--g)}
+.insight-o{background:var(--ol);color:#854D0E;border-left:3px solid var(--o)}
+.insight-p{background:var(--pl);color:#3730A3;border-left:3px solid var(--p)}
+.insight-b{background:var(--bl);color:#1E40AF;border-left:3px solid var(--b)}
+
+/* COMPANY ROW */
+.company-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--bdr);cursor:pointer;transition:background .12s}
+.company-row:last-child{border:none}
+.company-row:hover{background:var(--bg);margin:0 -16px;padding:12px 16px;border-radius:8px}
+.cr-logo{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;border:1px solid var(--bdr);background:var(--white)}
+.cr-name{font-size:13px;font-weight:600;color:var(--t);flex:1}
+.cr-meta{font-size:11px;color:var(--t3)}
+.cr-fit{font-size:11px;font-weight:700;padding:2px 8px;border-radius:5px}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:100;display:none;align-items:center;justify-content:center;padding:20px}
+.modal-overlay.show{display:flex}
+.modal{background:var(--white);border-radius:14px;width:100%;max-width:560px;max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.2)}
+.modal-header{padding:18px 20px;border-bottom:1px solid var(--bdr);display:flex;align-items:center;justify-content:space-between}
+.modal-title{font-size:16px;font-weight:700;color:var(--t)}
+.modal-close{background:transparent;border:none;font-size:20px;cursor:pointer;color:var(--t3);padding:0 4px}
+.modal-body{padding:18px 20px}
+.modal-footer{padding:14px 20px;border-top:1px solid var(--bdr);display:flex;gap:8px;justify-content:flex-end}
+
+/* INTERVIEW Q&A */
+.qa-item{background:var(--white);border:1px solid var(--bdr);border-radius:10px;margin-bottom:8px;overflow:hidden}
+.qa-q{padding:12px 14px;cursor:pointer;font-size:13px;font-weight:500;color:var(--t);display:flex;justify-content:space-between;align-items:center;transition:background .12s;user-select:none}
+.qa-q:hover{background:var(--bg)}
+.qa-toggle{font-size:16px;color:var(--p);transition:transform .22s}
+.qa-toggle.open{transform:rotate(45deg)}
+.qa-a{padding:0 14px;max-height:0;overflow:hidden;transition:max-height .35s ease,padding .18s;font-size:13px;color:var(--t2);line-height:1.75;border-top:0 solid var(--bdr)}
+.qa-a.open{max-height:500px;padding:12px 14px;border-top-width:1px}
+.qa-a strong{color:var(--t)}
+
+/* TOAST */
+.toast{position:fixed;bottom:18px;right:18px;background:var(--t);color:#fff;padding:10px 16px;border-radius:8px;font-size:12px;font-weight:500;z-index:500;transform:translateY(80px);transition:transform .28s;box-shadow:0 4px 16px rgba(0,0,0,.2);display:flex;align-items:center;gap:7px;max-width:300px}
+.toast.show{transform:translateY(0)}
+.toast.success{border-left:3px solid var(--g)}
+.toast.info{border-left:3px solid var(--b)}
+
+/* BADGE */
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;padding:3px 9px;border-radius:5px;font-weight:600}
+.badge-p{background:var(--pl);color:var(--p)}
+.badge-g{background:var(--gl);color:var(--gd)}
+.badge-o{background:var(--ol);color:var(--o)}
+.badge-r{background:var(--rl);color:var(--r)}
+.badge-gray{background:var(--bg);color:var(--t3);border:1px solid var(--bdr)}
+
+/* DIVIDER */
+.divider{height:1px;background:var(--bdr);margin:16px 0}
+
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-thumb{background:var(--bdrm);border-radius:3px}
+@media(max-width:600px){.main{grid-template-columns:1fr}.sidebar{display:none}.calc-grid{grid-template-columns:1fr}.grid2,.grid3{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- NAV -->
+<div class="nav">
+  <div class="nav-brand">
+    <div class="nav-avatar">HH</div>
+    <div>
+      <div class="nav-name">Hilary Melika Homaii</div>
+      <div class="nav-title">Instructional Designer & Curriculum Developer · Astoria, NY</div>
+    </div>
+  </div>
+  <div class="nav-sep"></div>
+  <div class="nav-tabs">
+    <button class="nav-tab on" onclick="goPage('dashboard',this)">🏠 Dashboard</button>
+    <button class="nav-tab" onclick="goPage('jobs',this)">💼 Job Targets</button>
+    <button class="nav-tab" onclick="goPage('pitch',this)">🎯 Your Pitch</button>
+    <button class="nav-tab" onclick="goPage('interview',this)">💬 Interview Prep</button>
+    <button class="nav-tab" onclick="goPage('salary',this)">💰 Salary</button>
+    <button class="nav-tab" onclick="goPage('action',this)">✅ Action Plan</button>
+    <button class="nav-tab" onclick="goPage('freelance',this)">🚀 Go Independent</button>
+  </div>
+  <div class="nav-right">
+    <button class="btn btn-o" onclick="openEmailModal()">✉️ Cold Email</button>
+    <button class="btn btn-p" onclick="goPage('action',document.querySelectorAll('.nav-tab')[5])">Start Today →</button>
+  </div>
+</div>
+
+<div class="main">
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <div class="progress-card">
+    <div class="pc-label">Job search progress</div>
+    <div class="pc-pct" id="prog-pct">0%</div>
+    <div class="pc-bar"><div class="pc-fill" id="prog-fill" style="width:0%"></div></div>
+    <div class="pc-tasks" id="prog-tasks">0 of 30 tasks done</div>
+  </div>
+
+  <div class="sb-section">
+    <div class="sb-section-title">Navigation</div>
+    <div class="sb-item on" onclick="goPage('dashboard',this)"><span class="sb-icon">🏠</span>Dashboard</div>
+    <div class="sb-item" onclick="goPage('jobs',this)"><span class="sb-icon">💼</span>Job Targets<span class="sb-badge sb-badge-r">12</span></div>
+    <div class="sb-item" onclick="goPage('pitch',this)"><span class="sb-icon">🎯</span>Your Pitch</div>
+    <div class="sb-item" onclick="goPage('interview',this)"><span class="sb-icon">💬</span>Interview Prep<span class="sb-badge sb-badge-o">8 Q</span></div>
+    <div class="sb-item" onclick="goPage('salary',this)"><span class="sb-icon">💰</span>Salary Calculator</div>
+    <div class="sb-item" onclick="goPage('action',this)"><span class="sb-icon">✅</span>Action Plan<span class="sb-badge sb-badge-g">30</span></div>
+    <div class="sb-item" onclick="goPage('freelance',this)"><span class="sb-icon">🚀</span>Go Independent</div>
+  </div>
+
+  <div class="sb-section">
+    <div class="sb-section-title">Quick Apply</div>
+    <div class="sb-item" onclick="window.open('https://www.linkedin.com/jobs/search/?keywords=instructional+designer+healthcare','_blank')"><span class="sb-icon">🔵</span>LinkedIn Jobs</div>
+    <div class="sb-item" onclick="window.open('https://www.indeed.com/jobs?q=instructional+designer+nursing','_blank')"><span class="sb-icon">🔍</span>Indeed</div>
+    <div class="sb-item" onclick="window.open('https://www.cuny.edu/employment/','_blank')"><span class="sb-icon">🎓</span>CUNY Jobs</div>
+    <div class="sb-item" onclick="window.open('https://jobs.elearningguild.com','_blank')"><span class="sb-icon">📚</span>eLearning Guild</div>
+    <div class="sb-item" onclick="window.open('https://www.usajobs.gov/search/results?k=instructional+systems+designer','_blank')"><span class="sb-icon">🏛️</span>USA Jobs (Gov)</div>
+    <div class="sb-item" onclick="window.open('https://www.upwork.com','_blank')"><span class="sb-icon">💻</span>Upwork Freelance</div>
+  </div>
+
+  <div class="sb-section">
+    <div class="sb-section-title">Your Strengths</div>
+    <div style="padding:6px 10px;display:flex;flex-wrap:wrap;gap:4px">
+      <span class="badge badge-p">HTML/JS Platforms</span>
+      <span class="badge badge-g">NCLEX Content</span>
+      <span class="badge badge-o">Storyline 360</span>
+      <span class="badge badge-p">Adult Learning</span>
+      <span class="badge badge-g">Medical Billing</span>
+      <span class="badge badge-o">CCMA Prep</span>
+      <span class="badge badge-p">15+ yrs</span>
+      <span class="badge badge-g">CUNY Faculty</span>
+    </div>
+  </div>
+</div>
+
+<!-- CONTENT -->
+<div class="content">
+
+<!-- ══ DASHBOARD ══ -->
+<div class="page on" id="page-dashboard">
+  <div class="hero">
+    <div class="hero-eyebrow">Your Personal Career Launch Platform</div>
+    <div class="hero-title">Hilary, you are more hireable than you think.</div>
+    <div class="hero-sub">You have 15+ years of real instructional design experience, live HTML platforms you built yourself, and deep healthcare content expertise. This platform shows you exactly where to apply, what to say, and how to get paid what you deserve.</div>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="hero-stat-num">15+</div><div class="hero-stat-lbl">Years Experience</div></div>
+      <div class="hero-stat"><div class="hero-stat-num">$120K</div><div class="hero-stat-lbl">Salary Ceiling</div></div>
+      <div class="hero-stat"><div class="hero-stat-num">6+</div><div class="hero-stat-lbl">Domain Areas</div></div>
+      <div class="hero-stat"><div class="hero-stat-num">10+</div><div class="hero-stat-lbl">Live Platforms Built</div></div>
+    </div>
+  </div>
+
+  <div class="insight insight-p">
+    <span style="font-size:16px;flex-shrink:0">💡</span>
+    <div><strong>Your one-line superpower:</strong> "I design the curriculum AND build the interactive platform — from learning objectives to deployed HTML/JavaScript simulations." Most instructional designers can't say that. You can. Lead with it every time.</div>
+  </div>
+
+  <div class="grid3" style="margin-top:16px">
+    <div class="card accent-p" style="cursor:pointer" onclick="goPage('jobs',document.querySelectorAll('.nav-tab')[1])">
+      <div style="font-size:22px;margin-bottom:6px">💼</div>
+      <div style="font-size:14px;font-weight:700;color:var(--t);margin-bottom:4px">12 Job Targets</div>
+      <div style="font-size:12px;color:var(--t3)">Companies actively hiring for your exact skill set right now</div>
+    </div>
+    <div class="card accent-g" style="cursor:pointer" onclick="goPage('pitch',document.querySelectorAll('.nav-tab')[2])">
+      <div style="font-size:22px;margin-bottom:6px">🎯</div>
+      <div style="font-size:14px;font-weight:700;color:var(--t);margin-bottom:4px">Your 60-Second Pitch</div>
+      <div style="font-size:12px;color:var(--t3)">Memorize this — works for LinkedIn, cold emails, and interviews</div>
+    </div>
+    <div class="card accent-o" style="cursor:pointer" onclick="goPage('interview',document.querySelectorAll('.nav-tab')[3])">
+      <div style="font-size:22px;margin-bottom:6px">💬</div>
+      <div style="font-size:14px;font-weight:700;color:var(--t);margin-bottom:4px">Interview Scripts</div>
+      <div style="font-size:12px;color:var(--t3)">8 key questions with exactly what to say — tailored to your background</div>
+    </div>
+    <div class="card accent-b" style="cursor:pointer" onclick="goPage('salary',document.querySelectorAll('.nav-tab')[4])">
+      <div style="font-size:22px;margin-bottom:6px">💰</div>
+      <div style="font-size:14px;font-weight:700;color:var(--t);margin-bottom:4px">Salary Calculator</div>
+      <div style="font-size:12px;color:var(--t3)">Model your salary + freelance income. Your target: $95K–$120K</div>
+    </div>
+    <div class="card accent-g" style="cursor:pointer" onclick="goPage('action',document.querySelectorAll('.nav-tab')[5])">
+      <div style="font-size:22px;margin-bottom:6px">✅</div>
+      <div style="font-size:14px;font-weight:700;color:var(--t);margin-bottom:4px">30-Day Action Plan</div>
+      <div style="font-size:12px;color:var(--t3)">Click tasks as you complete them. Track your momentum.</div>
+    </div>
+    <div class="card accent-p" style="cursor:pointer" onclick="goPage('freelance',document.querySelectorAll('.nav-tab')[6])">
+      <div style="font-size:22px;margin-bottom:6px">🚀</div>
+      <div style="font-size:14px;font-weight:700;color:var(--t);margin-bottom:4px">Go Independent</div>
+      <div style="font-size:12px;color:var(--t3)">Freelance, sell your courses, build your own business</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+  <div class="section-title">What makes you rare — own this</div>
+  <div class="grid2">
+    <div class="card accent-p">
+      <div style="font-size:13px;font-weight:700;color:var(--t);margin-bottom:6px">🔨 You BUILD, not just design</div>
+      <div style="font-size:12px;color:var(--t3);line-height:1.65">You don't just write curriculum — you code the platform in HTML/CSS/JavaScript. Most IDs use Storyline and stop there. You build the whole thing. That's a rare, high-value combination employers will pay more for.</div>
+    </div>
+    <div class="card accent-g">
+      <div style="font-size:13px;font-weight:700;color:var(--t);margin-bottom:6px">🏥 Healthcare is the hottest vertical</div>
+      <div style="font-size:12px;color:var(--t3);line-height:1.65">NCLEX, pharmacology, clinical judgment, CCMA, medical billing — all high-demand with large compliance training budgets. You own all of them. Northwell, NYU Langone, ATI Testing, Kaplan are all hiring.</div>
+    </div>
+    <div class="card accent-o">
+      <div style="font-size:13px;font-weight:700;color:var(--t);margin-bottom:6px">🎓 CUNY gives you institutional credibility</div>
+      <div style="font-size:12px;color:var(--t3);line-height:1.65">Two NYC public college appointments, peer-reviewed faculty work, facilitated faculty workshops. Institutions and ed-tech companies trust people with this track record. It signals: she can work at scale.</div>
+    </div>
+    <div class="card accent-b">
+      <div style="font-size:13px;font-weight:700;color:var(--t);margin-bottom:6px">📊 Assessment depth = L&D gold</div>
+      <div style="font-size:12px;color:var(--t3);line-height:1.65">Scenario-based design, distractor analysis, embedded feedback, performance analytics — you speak the language of modern L&D and ed-tech product teams. This is exactly what companies like Coursera, Elsevier, and ATI need.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ JOBS ══ -->
+<div class="page" id="page-jobs">
+  <div class="page-header">
+    <div class="page-title">Job Targets</div>
+    <div class="page-sub">Companies and roles matched to your exact background — ranked by fit. Click Apply to open the real job board.</div>
+  </div>
+
+  <div style="display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap">
+    <button class="btn btn-o" onclick="filterJobs('all',this)">All (12)</button>
+    <button class="btn btn-o" onclick="filterJobs('healthcare',this)">🏥 Healthcare</button>
+    <button class="btn btn-o" onclick="filterJobs('edtech',this)">📚 Ed-Tech</button>
+    <button class="btn btn-o" onclick="filterJobs('government',this)">🏛️ CUNY/Gov</button>
+    <button class="btn btn-o" onclick="filterJobs('corporate',this)">💼 Corporate L&D</button>
+  </div>
+
+  <div id="jobs-list"></div>
+</div>
+
+<!-- ══ PITCH ══ -->
+<div class="page" id="page-pitch">
+  <div class="page-header">
+    <div class="page-title">Your Pitch</div>
+    <div class="page-sub">Your 60-second pitch, LinkedIn headline, cold email opener, and salary script. Memorize the pitch. Practice it out loud 10 times.</div>
+  </div>
+
+  <div class="section-title">Your 60-second pitch — memorize this</div>
+  <div class="pitch-box">
+    "I'm <span class="pitch-highlight">Hilary Homaii</span>, an instructional designer and curriculum developer with over 15 years of experience building learning experiences that actually work — not just look good in a demo.<br><br>
+    My work lives at the intersection of <span class="pitch-highlight">instructional science and technical build</span>. I design the curriculum and code the platform — from NCLEX pharmacology labs to medical billing simulations to interactive Python programming courses — all in HTML, JavaScript, and Articulate Storyline.<br><br>
+    My domain depth is in <span class="pitch-highlight">healthcare, nursing, STEM, and adult workforce education</span>, and I've spent the last five years at CUNY building these systems for real learners at scale.<br><br>
+    I'm looking to bring that work to a team where I can <span class="pitch-highlight">design and build at a bigger level</span>, with people who care about what learning actually does for people."
+  </div>
+
+  <div class="insight insight-g" style="margin-bottom:16px">
+    <span>✅</span><div><strong>After saying this:</strong> Stop talking. Let them respond. Do not add "but I don't have a degree in X" or "I'm not sure if I qualify." You do qualify. Say it, then be quiet.</div>
+  </div>
+
+  <div class="section-title">LinkedIn headline options</div>
+  <div class="grid2" style="margin-bottom:16px">
+    <div class="card" style="cursor:pointer" onclick="copyText('Instructional Designer & eLearning Developer · Healthcare & Nursing · Interactive Platform Builder',this)">
+      <div style="font-size:13px;font-weight:500;color:var(--t)">Instructional Designer & eLearning Developer · Healthcare & Nursing · Interactive Platform Builder</div>
+      <div style="font-size:11px;color:var(--t4);margin-top:6px">Click to copy</div>
+    </div>
+    <div class="card" style="cursor:pointer" onclick="copyText('Senior Instructional Designer · HTML/JS/Storyline · NCLEX, Clinical Judgment, Medical Billing · 15+ Years',this)">
+      <div style="font-size:13px;font-weight:500;color:var(--t)">Senior Instructional Designer · HTML/JS/Storyline · NCLEX, Clinical Judgment, Medical Billing · 15+ Years</div>
+      <div style="font-size:11px;color:var(--t4);margin-top:6px">Click to copy</div>
+    </div>
+  </div>
+
+  <div class="section-title">Email subject lines that get opened</div>
+  <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:16px">
+    <div class="card" style="cursor:pointer;padding:10px 14px" onclick="copyText('NCLEX Curriculum Designer + Interactive Platform Builder — Available for Senior ID Roles',this)">
+      <div style="font-size:12px;color:var(--t2)">📧 NCLEX Curriculum Designer + Interactive Platform Builder — Available for Senior ID Roles</div>
+    </div>
+    <div class="card" style="cursor:pointer;padding:10px 14px" onclick="copyText('Portfolio: Interactive Healthcare Learning Platforms — Seeking Senior Instructional Designer Role',this)">
+      <div style="font-size:12px;color:var(--t2)">📧 Portfolio: Interactive Healthcare Learning Platforms — Seeking Senior Instructional Designer Role</div>
+    </div>
+    <div class="card" style="cursor:pointer;padding:10px 14px" onclick="copyText('15 Years Building Healthcare eLearning — Open to Senior ID / LXD Roles in NYC & Remote',this)">
+      <div style="font-size:12px;color:var(--t2)">📧 15 Years Building Healthcare eLearning — Open to Senior ID / LXD Roles in NYC & Remote</div>
+    </div>
+  </div>
+
+  <div class="section-title">Salary negotiation script</div>
+  <div class="script-card">
+    <div class="sc-header"><span class="sc-header-label" style="background:var(--ol);color:var(--o)">When they ask your number</span></div>
+    <div class="sc-body">"Based on my experience level, domain expertise in healthcare and nursing education, and the technical skills I bring — including building custom HTML/JavaScript platforms, not just authoring tool work — I'm targeting <em>$95,000 to $115,000</em>. That said, total compensation matters to me too, so I'm open to discussing the full picture including benefits, flexibility, and growth."</div>
+  </div>
+  <div class="script-card">
+    <div class="sc-header"><span class="sc-header-label" style="background:var(--gl);color:var(--gd)">When they come in low</span></div>
+    <div class="sc-body">"I appreciate the offer and I'm genuinely excited about this role. The number is a bit below what I was targeting — I was thinking <em>closer to $X</em> based on the scope of the work and what I bring technically. Is there flexibility there, or another part of the package we could look at?" <strong>Then stop talking. Let the silence work.</strong></div>
+  </div>
+  <div class="insight insight-o">
+    <span>⚠️</span><div>In New York City, employers <strong>cannot legally ask</strong> what you currently earn. If they ask, say: "I'd rather focus on what the role is worth. Can you share the budgeted range?"</div>
+  </div>
+</div>
+
+<!-- ══ INTERVIEW ══ -->
+<div class="page" id="page-interview">
+  <div class="page-header">
+    <div class="page-title">Interview Prep</div>
+    <div class="page-sub">Click each question to reveal your tailored answer. Practice saying these out loud — not just reading them.</div>
+  </div>
+
+  <div style="display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap">
+    <button class="btn btn-o" onclick="filterQA('all')">All Questions</button>
+    <button class="btn btn-o" onclick="filterQA('common')">Common</button>
+    <button class="btn btn-o" onclick="filterQA('technical')">Technical</button>
+    <button class="btn btn-o" onclick="filterQA('salary')">Salary</button>
+    <button class="btn btn-o" onclick="filterQA('behavioral')">Behavioral</button>
+  </div>
+
+  <div id="qa-list"></div>
+</div>
+
+<!-- ══ SALARY ══ -->
+<div class="page" id="page-salary">
+  <div class="page-header">
+    <div class="page-title">Salary & Income Calculator</div>
+    <div class="page-sub">Model your total earnings — salary + freelance. Drag the sliders to see your potential.</div>
+  </div>
+
+  <div class="calc-grid">
+    <div class="calc-panel">
+      <div class="section-title">Build your income stack</div>
+      <div class="range-group">
+        <div class="range-label">Base salary <span class="range-val" id="sv-sal">$95,000</span></div>
+        <input type="range" min="60000" max="140000" step="1000" value="95000" oninput="calcUpdate()">
+      </div>
+      <div class="range-group">
+        <div class="range-label">Freelance curriculum / yr <span class="range-val" id="sv-free">$18,000</span></div>
+        <input type="range" min="0" max="80000" step="500" value="18000" oninput="calcUpdate()">
+      </div>
+      <div class="range-group">
+        <div class="range-label">Online course revenue / yr <span class="range-val" id="sv-course">$6,000</span></div>
+        <input type="range" min="0" max="50000" step="500" value="6000" oninput="calcUpdate()">
+      </div>
+      <div class="range-group">
+        <div class="range-label">Workshops & training <span class="range-val" id="sv-work">$4,000</span></div>
+        <input type="range" min="0" max="25000" step="500" value="4000" oninput="calcUpdate()">
+      </div>
+      <div class="insight insight-p" style="margin-top:10px">
+        <span>💡</span><div><strong>Freelance rate target:</strong> $65–$95/hr for healthcare curriculum design. Quote project rates when possible — "$10,000 for this module" converts better than "$75/hr".</div>
+      </div>
+    </div>
+    <div class="calc-panel">
+      <div class="income-total">
+        <div class="income-big" id="calc-total">$123,000</div>
+        <div class="income-sub">estimated annual income</div>
+      </div>
+      <div class="income-rows">
+        <div class="ir"><span>Base salary</span><span id="cr-sal">$95,000</span></div>
+        <div class="ir"><span>Freelance projects</span><span id="cr-free">$18,000</span></div>
+        <div class="ir"><span>Online courses</span><span id="cr-course">$6,000</span></div>
+        <div class="ir"><span>Workshops</span><span id="cr-work">$4,000</span></div>
+        <div class="ir"><span>Total</span><span id="cr-total">$123,000</span></div>
+      </div>
+      <div style="margin-top:14px">
+        <div class="salary-bar-wrap">
+          <div class="salary-bar-label"><span>Your target range</span><span style="color:var(--p);font-weight:600">$95K – $120K</span></div>
+          <div class="salary-bar"><div class="salary-fill" style="width:75%;background:var(--p)"></div></div>
+        </div>
+        <div class="salary-bar-wrap">
+          <div class="salary-bar-label"><span>Healthcare ID market rate</span><span style="color:var(--g);font-weight:600">$80K – $115K</span></div>
+          <div class="salary-bar"><div class="salary-fill" style="width:70%;background:var(--g)"></div></div>
+        </div>
+        <div class="salary-bar-wrap">
+          <div class="salary-bar-label"><span>LXD / eLearning Developer</span><span style="color:var(--o);font-weight:600">$90K – $130K</span></div>
+          <div class="salary-bar"><div class="salary-fill" style="width:80%;background:var(--o)"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ ACTION ══ -->
+<div class="page" id="page-action">
+  <div class="page-header">
+    <div class="page-title">30-Day Action Plan</div>
+    <div class="page-sub">Click each task to mark it done. Your progress bar updates automatically. These are the exact steps to get hired.</div>
+  </div>
+  <div style="display:flex;gap:8px;margin-bottom:14px">
+    <button class="btn btn-o" onclick="filterTasks('all')">All</button>
+    <button class="btn btn-o" onclick="filterTasks('week1')">Week 1 — Launch</button>
+    <button class="btn btn-o" onclick="filterTasks('week2')">Week 2 — Apply</button>
+    <button class="btn btn-o" onclick="filterTasks('week3')">Week 3 — Network</button>
+    <button class="btn btn-o" onclick="filterTasks('week4')">Week 4 — Close</button>
+  </div>
+  <ul class="checklist" id="task-list"></ul>
+</div>
+
+<!-- ══ FREELANCE ══ -->
+<div class="page" id="page-freelance">
+  <div class="page-header">
+    <div class="page-title">Go Independent</div>
+    <div class="page-sub">You already have the content. Here is how to monetize it — on your own terms, alongside or instead of full-time work.</div>
+  </div>
+
+  <div class="section-title">Where to find freelance clients</div>
+  <div class="grid3" style="margin-bottom:18px">
+    <div class="platform-card">
+      <div class="platform-icon">💼</div>
+      <div class="platform-name">Upwork</div>
+      <div class="platform-desc">Set rate $65–$95/hr. Use your NCLEX lab and medical billing simulation as portfolio. Healthcare IDs are in demand.</div>
+      <span class="platform-link" onclick="window.open('https://www.upwork.com','_blank')">upwork.com ↗</span>
+    </div>
+    <div class="platform-card">
+      <div class="platform-icon">📚</div>
+      <div class="platform-name">Teachable</div>
+      <div class="platform-desc">Sell your NCLEX pharmacology lab or medical billing simulation as a course. $29–$79/student or $500/school license.</div>
+      <span class="platform-link" onclick="window.open('https://teachable.com','_blank')">teachable.com ↗</span>
+    </div>
+    <div class="platform-card">
+      <div class="platform-icon">🎓</div>
+      <div class="platform-name">Podia</div>
+      <div class="platform-desc">All-in-one: sell courses + email list + digital downloads. $39/mo, no transaction fees. Great for subscriptions.</div>
+      <span class="platform-link" onclick="window.open('https://podia.com','_blank')">podia.com ↗</span>
+    </div>
+    <div class="platform-card">
+      <div class="platform-icon">🏥</div>
+      <div class="platform-name">NursingCE</div>
+      <div class="platform-desc">Nursing CE companies pay $50–$120/hr to build continuing education modules. Your clinical content background is exactly what they need.</div>
+      <span class="platform-link" onclick="window.open('https://www.nursingce.com','_blank')">nursingce.com ↗</span>
+    </div>
+    <div class="platform-card">
+      <div class="platform-icon">🌐</div>
+      <div class="platform-name">Maven</div>
+      <div class="platform-desc">Teach IDs how to build HTML learning platforms. $500–$1,500/student × 20 students = $10K–$30K per cohort.</div>
+      <span class="platform-link" onclick="window.open('https://maven.com','_blank')">maven.com ↗</span>
+    </div>
+    <div class="platform-card">
+      <div class="platform-icon">💡</div>
+      <div class="platform-name">LinkedIn Outreach</div>
+      <div class="platform-desc">Target "Director of Learning" or "VP of Education" at nursing schools and hospital systems. One email with your portfolio link can lead to a $10K contract.</div>
+      <span class="platform-link" onclick="window.open('https://linkedin.com','_blank')">linkedin.com ↗</span>
+    </div>
+  </div>
+
+  <div class="section-title">What to charge</div>
+  <div class="grid2" style="margin-bottom:18px">
+    <div class="card accent-p">
+      <div style="font-size:13px;font-weight:700;margin-bottom:6px">Hourly consulting</div>
+      <div style="font-size:22px;font-weight:700;color:var(--p);margin-bottom:4px">$65–$110/hr</div>
+      <div style="font-size:12px;color:var(--t3)">Healthcare and nursing content commands the top of the range. Always quote this as a project rate when possible.</div>
+    </div>
+    <div class="card accent-g">
+      <div style="font-size:13px;font-weight:700;margin-bottom:6px">Full course module</div>
+      <div style="font-size:22px;font-weight:700;color:var(--g);margin-bottom:4px">$8K–$25K</div>
+      <div style="font-size:12px;color:var(--t3)">Per complete interactive module with scenario, quiz, and feedback. Price the project, not the hours.</div>
+    </div>
+    <div class="card accent-o">
+      <div style="font-size:13px;font-weight:700;margin-bottom:6px">Monthly retainer</div>
+      <div style="font-size:22px;font-weight:700;color:var(--o);margin-bottom:4px">$3K–$6K/mo</div>
+      <div style="font-size:12px;color:var(--t3)">10–20 hrs/week of ongoing support for a single client. Stable income, flexible schedule.</div>
+    </div>
+    <div class="card accent-b">
+      <div style="font-size:13px;font-weight:700;margin-bottom:6px">Institutional license</div>
+      <div style="font-size:22px;font-weight:700;color:var(--b);margin-bottom:4px">$500–$5K+</div>
+      <div style="font-size:12px;color:var(--t3)">Sell your NCLEX lab to nursing schools at a per-seat or annual license fee. One deal can replace a month of freelance.</div>
+    </div>
+  </div>
+
+  <div class="insight insight-g">
+    <span>🚀</span><div><strong>Your fastest path to freelance income:</strong> Sign up on Upwork this week. Set your rate at $75/hr. Upload your NCLEX lab or medical billing simulation as your portfolio sample. Send 5 proposals. Healthcare instructional designers on Upwork are rare — you will stand out immediately.</div>
+  </div>
+</div>
+
+</div><!-- end content -->
+</div><!-- end main -->
+</div><!-- end app -->
+
+<!-- EMAIL MODAL -->
+<div class="modal-overlay" id="email-modal" onclick="closeEmailOuter(event)">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">✉️ Cold Email Generator</div>
+      <button class="modal-close" onclick="closeEmailModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div style="margin-bottom:10px">
+        <div style="font-size:11px;font-weight:600;color:var(--t3);text-transform:uppercase;margin-bottom:5px">Company / recipient name</div>
+        <input id="email-company" class="btn btn-o" style="width:100%;border-radius:6px;padding:8px 10px;font-size:13px" placeholder="e.g. Northwell Health, ATI Testing..." value="">
+      </div>
+      <div style="margin-bottom:10px">
+        <div style="font-size:11px;font-weight:600;color:var(--t3);text-transform:uppercase;margin-bottom:5px">Role you're targeting</div>
+        <select id="email-role" class="btn btn-o" style="width:100%;border-radius:6px;padding:8px 10px;font-size:13px">
+          <option>Senior Instructional Designer</option>
+          <option>Learning Experience Designer</option>
+          <option>Curriculum Developer — Healthcare</option>
+          <option>eLearning Developer</option>
+          <option>NCLEX Curriculum Specialist</option>
+        </select>
+      </div>
+      <div style="margin-bottom:12px">
+        <div style="font-size:11px;font-weight:600;color:var(--t3);text-transform:uppercase;margin-bottom:5px">Generated email</div>
+        <div id="email-output" style="background:var(--bg);border:1px solid var(--bdr);border-radius:8px;padding:14px;font-size:13px;color:var(--t2);line-height:1.75;min-height:180px;white-space:pre-wrap"></div>
+      </div>
+      <button class="btn btn-p" style="width:100%" onclick="generateEmail()">Generate my email</button>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-o" onclick="closeEmailModal()">Close</button>
+      <button class="btn btn-g" onclick="copyEmailOutput()">Copy email</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">✓ <span id="toast-msg">Copied!</span></div>
+
+<script>
+// ══════════════════════════════════════
+// DATA
+// ══════════════════════════════════════
+var JOBS = [
+  {id:1,emoji:'🏥',title:'Senior Instructional Designer — Healthcare',company:'Northwell Health',location:'Remote/Hybrid · NY',cat:'healthcare',salary:'$85K–$115K',salPct:80,tags:['Healthcare','NCLEX','eLearning','Storyline'],fit:'Best Fit',fitColor:'var(--g)',match:98,url:'https://careers.northwell.edu',desc:'NYC\'s largest health system. Robust L&D department. Exactly your NCLEX and clinical judgment expertise.'},
+  {id:2,emoji:'📚',title:'Learning Experience Designer (LXD)',company:'ATI Testing / Ascend',location:'Remote',cat:'edtech',salary:'$90K–$125K',salPct:88,tags:['NCLEX Content','Assessment Design','LXD'],fit:'Best Fit',fitColor:'var(--g)',match:96,url:'https://www.atitesting.com/careers',desc:'NCLEX-prep industry leader. Hiring for content development and learning platform design. Direct match.'},
+  {id:3,emoji:'📖',title:'Curriculum Developer — Nursing Education',company:'Elsevier / Evolve',location:'Remote',cat:'edtech',salary:'$80K–$110K',salPct:75,tags:['Nursing Ed','Pharmacology','Curriculum'],fit:'Strong Fit',fitColor:'var(--p)',match:94,url:'https://www.elsevier.com/careers',desc:'Top nursing ed publisher. Clinical-content instructional designers with NCLEX background are a direct match.'},
+  {id:4,emoji:'🏥',title:'Instructional Designer — Nurse Education',company:'NYC Health + Hospitals',location:'NYC · Hybrid',cat:'healthcare',salary:'$80K–$105K',salPct:72,tags:['City Benefits','Healthcare','Adult Learning'],fit:'Strong Fit',fitColor:'var(--p)',match:92,url:'https://www.nychealthandhospitals.org/careers',desc:'City system, union-scale pay, strong mission. Regularly hires for training and workforce development.'},
+  {id:5,emoji:'🎓',title:'Lecturer / Instructional Designer',company:'CUNY System-Wide',location:'NYC',cat:'government',salary:'$75K–$100K',salPct:65,tags:['CUNY','Tenure Track','Benefits'],fit:'Strong Fit',fitColor:'var(--p)',match:90,url:'https://www.cuny.edu/employment',desc:'Apply to all 25 colleges — not just LaGuardia and City Tech. Track: Lecturer, CLT, full-time faculty.'},
+  {id:6,emoji:'📊',title:'Senior eLearning Developer',company:'Kaplan',location:'Remote',cat:'edtech',salary:'$85K–$110K',salPct:77,tags:['Storyline 360','SCORM','Healthcare'],fit:'Strong Fit',fitColor:'var(--p)',match:88,url:'https://www.kaplan.com/careers',desc:'Test prep giant. Hires Storyline + content experts. Your NCLEX content background is exactly what they need.'},
+  {id:7,emoji:'🏛️',title:'Instructional Systems Specialist',company:'Veterans Affairs (VA)',location:'Remote · Federal',cat:'government',salary:'$82K–$108K',salPct:74,tags:['Federal','GS Scale','Healthcare'],fit:'Strong Fit',fitColor:'var(--p)',match:85,url:'https://www.usajobs.gov/search/results?k=instructional+systems+designer',desc:'VA hires Instructional Systems Designers nationwide. GS pay scale + stability. Apply on USAJOBS.'},
+  {id:8,emoji:'💻',title:'Curriculum Designer — Health Sciences',company:'Coursera',location:'Remote',cat:'edtech',salary:'$95K–$130K',salPct:90,tags:['Ed-Tech','Remote','Scale'],fit:'Good Fit',fitColor:'var(--b)',match:82,url:'https://careers.coursera.org',desc:'Hiring curriculum designers with adult-learning and interactive content experience. Healthcare vertical.'},
+  {id:9,emoji:'🎓',title:'Instructional Designer — Workforce Dev',company:'NYC Dept. of Education',location:'NYC',cat:'government',salary:'$72K–$95K',salPct:60,tags:['NYC DOE','Adult Ed','Workforce'],fit:'Good Fit',fitColor:'var(--b)',match:80,url:'https://www.schools.nyc.gov/careers',desc:'Instructional Technology roles, curriculum specialists, workforce training. Stable city pay + benefits.'},
+  {id:10,emoji:'🏥',title:'Patient Education Specialist',company:'NYU Langone Health',location:'NYC/Hybrid',cat:'healthcare',salary:'$78K–$100K',salPct:68,tags:['NYU','Clinical Ed','Patient Ed'],fit:'Good Fit',fitColor:'var(--b)',match:79,url:'https://jobs.nyulangone.org',desc:'Research-intensive system. Education & Training department hires instructional designers. Competitive pay.'},
+  {id:11,emoji:'📱',title:'LXD — Mobile Learning Platforms',company:'Guild Education',location:'Remote',cat:'edtech',salary:'$90K–$120K',salPct:82,tags:['LXD','Workforce Ed','Remote'],fit:'Good Fit',fitColor:'var(--b)',match:76,url:'https://www.guildeducation.com/careers',desc:'Workforce education platform. Values IDs who understand adult learner populations and career-readiness.'},
+  {id:12,emoji:'📋',title:'Medical Billing Content Developer',company:'Practice Management Institute',location:'Remote',cat:'corporate',salary:'$70K–$90K',salPct:58,tags:['Medical Billing','CPT/ICD-10','Content'],fit:'Good Fit',fitColor:'var(--b)',match:75,url:'https://www.pmimd.com',desc:'Medical billing training company. Your CMS-1500, ICD-10, and billing simulation content is exactly their need.'}
+];
+
+var QA = [
+  {cat:'common',q:'Tell me about yourself.',a:'I\'m an instructional designer and curriculum developer with over <strong>15 years of experience</strong>, primarily in healthcare education, nursing, STEM, and workforce development. What sets me apart is that I don\'t just design learning — I <strong>build it</strong>. I create fully functional, interactive HTML/JavaScript platforms from scratch, alongside more traditional Articulate Storyline and Rise work. My most recent roles have been at <strong>CUNY LaGuardia and City Tech</strong>, where I developed NCLEX pharmacology labs, medical billing simulations, and interactive platforms for adult learners. I\'m now looking to bring that combination of instructional rigor and technical build capability to a team where I can do more of that at scale.'},
+  {cat:'common',q:'What is your design process?',a:'I use a <strong>backward-design approach</strong> — I start with the performance outcome the learner needs to demonstrate, then work backwards to assessments, practice activities, and finally the instruction. For healthcare content, I always layer in <strong>scenario-based thinking</strong> because clinical reasoning isn\'t built through memorization — it\'s built through applied decision-making. I prototype fast, test with real learners when possible, and iterate based on performance data and feedback patterns.'},
+  {cat:'behavioral',q:'Tell me about a difficult project and how you handled it.',a:'At LaGuardia, I was asked to develop an NCLEX pharmacology prep program for nursing students who were struggling with clinical judgment — not just content recall. The challenge was that traditional flashcard-style review wasn\'t translating to exam performance. I rebuilt the approach entirely around <strong>distractor analysis and clinical-reasoning chains</strong> — teaching students why wrong answers are wrong, not just what the right answer is. I built an interactive platform with scenario-based cases, embedded feedback logic, and performance analytics. Faculty observed measurable improvement in practice-test clinical-judgment scores.'},
+  {cat:'common',q:'Why do you want to leave your current role?',a:'I\'ve had an incredible run at CUNY and I\'m proud of what I\'ve built there. I\'m ready for a role where I can <strong>go deeper</strong> — work with larger learner populations, have dedicated time for design and iteration, and collaborate with a team of other designers. Academic roles involve a lot of context-switching. I\'m looking for a focused environment where instructional design is the primary function, not one of many hats I wear.'},
+  {cat:'technical',q:'Walk me through your technical skills.',a:'I work across the full eLearning toolchain. On the <strong>authoring side</strong>, I use Articulate Storyline 360 and Rise for SCORM-compliant courseware. For <strong>custom interactive platforms</strong>, I build directly in HTML, CSS, and JavaScript — simulation labs, scenario-based decision trees, practice dashboards, and feedback systems. I\'m proficient with Canvas and Blackboard for LMS administration, and I understand SCORM packaging. I also do rapid prototyping and iterative testing — I treat learning platform development like software development, with design review loops and performance-informed revision.'},
+  {cat:'technical',q:'What is the difference between ADDIE and SAM?',a:'ADDIE is a <strong>sequential model</strong> — Analyze, Design, Develop, Implement, Evaluate — best for well-defined projects with stable requirements and longer timelines. SAM, the Successive Approximation Model, is <strong>iterative and rapid</strong> — you prototype fast, get feedback early, and revise in cycles. I prefer SAM for most of my work because it surfaces design problems before full development investment. I use a more ADDIE-structured approach when I\'m working with compliance-heavy content that requires formal signoff at each phase.'},
+  {cat:'behavioral',q:'How do you work with subject matter experts (SMEs)?',a:'I treat SME relationships as partnerships, not extraction sessions. I come prepared with a <strong>structured intake process</strong> — learning objectives, audience analysis, performance gaps — so the SME\'s time is focused on content verification, not course design. I ask them to tell me what their best students know and do, not just what the topic covers. That shifts the conversation from "what should we include" to "what does mastery look like" — which is where the real design work begins.'},
+  {cat:'salary',q:'What are your salary expectations?',a:'Based on my experience level, domain expertise, and the technical skills I bring — including building custom interactive platforms, not just authoring tool work — I\'m targeting <strong>$95,000 to $115,000</strong>. That said, total compensation matters to me too, so I\'m open to discussing the full picture including benefits, flexibility, and growth opportunities.'}
+];
+
+var TASKS = [
+  {id:'t1',week:'week1',text:'Update LinkedIn headline to include "Interactive Platform Builder" and "Healthcare & Nursing"',done:false},
+  {id:'t2',week:'week1',text:'Create a portfolio page — even a single HTML file with links to your live demos',done:false},
+  {id:'t3',week:'week1',text:'Write your 60-second pitch and practice saying it out loud 5 times',done:false},
+  {id:'t4',week:'week1',text:'Set up job alerts on LinkedIn: "Senior Instructional Designer", "Learning Experience Designer", "Curriculum Developer Healthcare"',done:false},
+  {id:'t5',week:'week1',text:'Set up Upwork profile — rate: $75/hr — upload your NCLEX lab as your portfolio sample',done:false},
+  {id:'t6',week:'week1',text:'Identify 10 target companies from the Job Targets tab and bookmark their careers pages',done:false},
+  {id:'t7',week:'week1',text:'Ask 2 CUNY colleagues for LinkedIn recommendations highlighting your platform-building and healthcare content work',done:false},
+  {id:'t8',week:'week2',text:'Apply to 3–5 roles per day — tailor each cover letter to the specific role',done:false},
+  {id:'t9',week:'week2',text:'Apply directly to: Elsevier, ATI Testing, Kaplan, Northwell Health, NYC Health + Hospitals',done:false},
+  {id:'t10',week:'week2',text:'Submit profile on CUNY jobs portal for open Instructional Designer / CLT / Lecturer positions',done:false},
+  {id:'t11',week:'week2',text:'Send 5 personalized LinkedIn connection requests to Directors of L&D or VP of Education at target companies',done:false},
+  {id:'t12',week:'week2',text:'Send one cold email to a nursing school dean or VP of Curriculum with your portfolio link',done:false},
+  {id:'t13',week:'week2',text:'Apply on USAJOBS for: Instructional Systems Specialist (Veterans Affairs)',done:false},
+  {id:'t14',week:'week2',text:'Send 3 Upwork proposals for freelance curriculum projects — use your NCLEX lab as the sample',done:false},
+  {id:'t15',week:'week2',text:'Sign up on eLearning Guild job board and post your profile as an independent contractor',done:false},
+  {id:'t16',week:'week3',text:'Attend one eLearning Guild or ATD NY virtual event — introduce yourself to 3 people',done:false},
+  {id:'t17',week:'week3',text:'Post one LinkedIn article about your interactive learning platform approach — link to a demo',done:false},
+  {id:'t18',week:'week3',text:'Follow up on all Week 2 applications that haven\'t responded — short, direct email',done:false},
+  {id:'t19',week:'week3',text:'Reach out to 3 people in your network who work at hospitals, health systems, or ed-tech companies',done:false},
+  {id:'t20',week:'week3',text:'Create a free Teachable account and upload one module as a test — even with placeholder content',done:false},
+  {id:'t21',week:'week3',text:'Research: look up the salary range on Glassdoor for every role you apply to before the interview',done:false},
+  {id:'t22',week:'week3',text:'Practice your salary script out loud with a timer — 45 seconds maximum, then stop',done:false},
+  {id:'t23',week:'week4',text:'If you have offers: compare total comp — base, benefits, PTO, remote flexibility, growth',done:false},
+  {id:'t24',week:'week4',text:'Negotiate. Always counter. Target: $95K minimum. Use the salary script from the Pitch tab.',done:false},
+  {id:'t25',week:'week4',text:'If no offers yet: reassess 2 things — your resume headline clarity and whether you\'re applying to the right titles',done:false},
+  {id:'t26',week:'week4',text:'Launch one course on Teachable — even at $29 beta price — get your first paying student',done:false},
+  {id:'t27',week:'week4',text:'Send a thank-you note within 24 hours of every interview — reference one specific thing from the conversation',done:false},
+  {id:'t28',week:'week4',text:'Update your resume with your HTML platform projects listed as bullets under CUNY/LaGuardia',done:false},
+  {id:'t29',week:'week4',text:'Book a free portfolio review session with someone in L&D — ask for honest feedback on clarity',done:false},
+  {id:'t30',week:'week4',text:'Celebrate every interview, every response, every connection — momentum compounds. You are closer than you think.',done:false}
+];
+
+// ══════════════════════════════════════
+// NAVIGATION
+// ══════════════════════════════════════
+function goPage(page, btn) {
+  document.querySelectorAll('.page').forEach(function(p){ p.classList.remove('on'); });
+  var el = document.getElementById('page-'+page);
+  if(el) el.classList.add('on');
+  document.querySelectorAll('.nav-tab,.sb-item').forEach(function(b){ b.classList.remove('on'); });
+  if(btn) btn.classList.add('on');
+  // also sync sidebar
+  document.querySelectorAll('.sb-item').forEach(function(si){
+    if(si.getAttribute('onclick') && si.getAttribute('onclick').includes("'"+page+"'")) si.classList.add('on');
+  });
+}
+
+// ══════════════════════════════════════
+// JOBS
+// ══════════════════════════════════════
+var jobFilter = 'all';
+var jobStatus = {}; // id -> 'applied' | 'saved'
+
+function renderJobs() {
+  var list = document.getElementById('jobs-list');
+  var filtered = jobFilter === 'all' ? JOBS : JOBS.filter(function(j){ return j.cat === jobFilter; });
+  list.innerHTML = filtered.map(function(job){
+    var st = jobStatus[job.id] || '';
+    return `<div class="job-card ${st}" id="job-${job.id}">
+      <div class="jc-top">
+        <div class="jc-logo">${job.emoji}</div>
+        <div style="flex:1">
+          <div class="jc-title">${job.title}</div>
+          <div class="jc-company">${job.company} · ${job.location}</div>
+        </div>
+        <div style="text-align:right">
+          <div class="jc-salary">${job.salary}</div>
+          <div class="badge badge-g" style="margin-top:4px;background:${job.fitColor}22;color:${job.fitColor}">${job.fit} — ${job.match}%</div>
+        </div>
+      </div>
+      <div class="jc-tags">
+        ${job.tags.map(function(t){ return '<span class="tag tag-gray">'+t+'</span>'; }).join('')}
+      </div>
+      <div style="font-size:12px;color:var(--t3);line-height:1.5;margin-bottom:8px">${job.desc}</div>
+      <div class="salary-bar-wrap">
+        <div class="salary-bar"><div class="salary-fill" style="width:${job.salPct}%;background:${job.fitColor}"></div></div>
+      </div>
+      <div class="jc-bottom">
+        <div class="jc-meta">
+          <span>${st === 'applied' ? '✓ Applied' : st === 'saved' ? '★ Saved' : '○ Not yet applied'}</span>
+        </div>
+        <div class="jc-actions">
+          <button class="btn-xs btn-xs-o" onclick="toggleSave(${job.id})">★ ${jobStatus[job.id]==='saved'?'Saved':'Save'}</button>
+          <button class="btn-xs btn-xs-p" onclick="markApplied(${job.id})" ${st==='applied'?'style="background:var(--g);border-color:var(--gd)"':''}>
+            ${st === 'applied' ? '✓ Applied' : 'Apply →'}
+          </button>
+          <button class="btn-xs btn-xs-o" onclick="window.open('${job.url}','_blank')">Job board ↗</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function filterJobs(cat, btn) {
+  jobFilter = cat;
+  document.querySelectorAll('#page-jobs .btn').forEach(function(b){ b.classList.remove('btn-p'); b.classList.add('btn-o'); });
+  if(btn){ btn.classList.remove('btn-o'); btn.classList.add('btn-p'); }
+  renderJobs();
+}
+
+function markApplied(id) {
+  jobStatus[id] = 'applied';
+  renderJobs();
+  toast('Marked as applied! Track your follow-up in the Action Plan tab.','success');
+}
+
+function toggleSave(id) {
+  jobStatus[id] = jobStatus[id] === 'saved' ? '' : 'saved';
+  renderJobs();
+  toast(jobStatus[id]==='saved' ? 'Job saved!' : 'Job removed from saved','info');
+}
+
+// ══════════════════════════════════════
+// Q&A
+// ══════════════════════════════════════
+var qaFilter = 'all';
+
+function renderQA() {
+  var list = document.getElementById('qa-list');
+  var filtered = qaFilter === 'all' ? QA : QA.filter(function(q){ return q.cat === qaFilter; });
+  list.innerHTML = filtered.map(function(item,i){
+    return `<div class="qa-item">
+      <div class="qa-q" onclick="toggleQA(this)">
+        <span><span class="badge badge-${item.cat==='technical'?'p':item.cat==='salary'?'g':item.cat==='behavioral'?'o':'gray'}" style="margin-right:7px">${item.cat}</span>${item.q}</span>
+        <span class="qa-toggle">+</span>
+      </div>
+      <div class="qa-a">${item.a}</div>
+    </div>`;
+  }).join('');
+}
+
+function toggleQA(hdr) {
+  var ans = hdr.nextElementSibling;
+  var tog = hdr.querySelector('.qa-toggle');
+  var open = ans.classList.contains('open');
+  ans.classList.toggle('open', !open);
+  tog.classList.toggle('open', !open);
+  tog.textContent = open ? '+' : '×';
+}
+
+function filterQA(cat) {
+  qaFilter = cat;
+  renderQA();
+}
+
+// ══════════════════════════════════════
+// TASKS
+// ══════════════════════════════════════
+var taskFilter = 'all';
+
+function renderTasks() {
+  var list = document.getElementById('task-list');
+  var filtered = taskFilter === 'all' ? TASKS : TASKS.filter(function(t){ return t.week === taskFilter; });
+  var weekLabels = {week1:'Week 1 — Launch',week2:'Week 2 — Apply',week3:'Week 3 — Network',week4:'Week 4 — Close'};
+  list.innerHTML = filtered.map(function(task){
+    return `<li class="cl-item ${task.done?'done':''}" onclick="toggleTask('${task.id}')">
+      <div class="cl-box ${task.done?'done':''}">${task.done?'✓':''}</div>
+      <div style="flex:1">
+        <div class="cl-text">${task.text}</div>
+        <div class="cl-week">${weekLabels[task.week]}</div>
+      </div>
+    </li>`;
+  }).join('');
+  updateProgress();
+}
+
+function toggleTask(id) {
+  var task = TASKS.find(function(t){ return t.id === id; });
+  if(task){ task.done = !task.done; renderTasks(); }
+  if(task && task.done) toast('Task complete! Keep going.','success');
+}
+
+function filterTasks(w) { taskFilter = w; renderTasks(); }
+
+function updateProgress() {
+  var done = TASKS.filter(function(t){ return t.done; }).length;
+  var total = TASKS.length;
+  var pct = Math.round((done/total)*100);
+  document.getElementById('prog-pct').textContent = pct+'%';
+  document.getElementById('prog-fill').style.width = pct+'%';
+  document.getElementById('prog-tasks').textContent = done+' of '+total+' tasks done';
+}
+
+// ══════════════════════════════════════
+// SALARY CALC
+// ══════════════════════════════════════
+function fmt(n){ return '$'+parseInt(n).toLocaleString(); }
+
+function calcUpdate() {
+  var inputs = document.querySelectorAll('#page-salary input[type=range]');
+  var vals = Array.from(inputs).map(function(i){ return parseInt(i.value); });
+  var ids = ['sv-sal','sv-free','sv-course','sv-work'];
+  var cids = ['cr-sal','cr-free','cr-course','cr-work'];
+  vals.forEach(function(v,i){
+    var el=document.getElementById(ids[i]); if(el)el.textContent=fmt(v);
+    var el2=document.getElementById(cids[i]); if(el2)el2.textContent=fmt(v);
+  });
+  var total = vals.reduce(function(s,v){ return s+v; }, 0);
+  var tot=document.getElementById('calc-total'); if(tot)tot.textContent=fmt(total);
+  var crt=document.getElementById('cr-total'); if(crt)crt.textContent=fmt(total);
+}
+
+// ══════════════════════════════════════
+// EMAIL MODAL
+// ══════════════════════════════════════
+function openEmailModal() { document.getElementById('email-modal').classList.add('show'); }
+function closeEmailModal() { document.getElementById('email-modal').classList.remove('show'); }
+function closeEmailOuter(e) { if(e.target===document.getElementById('email-modal')) closeEmailModal(); }
+
+function generateEmail() {
+  var company = document.getElementById('email-company').value || '[Company Name]';
+  var role = document.getElementById('email-role').value;
+  var email = `Subject: ${role} — Portfolio Available | Hilary Homaii
+
+Hi [First Name],
+
+My name is Hilary Homaii. I'm an instructional designer and curriculum developer with 15+ years of experience building interactive learning platforms and healthcare education content.
+
+I noticed ${company} is working in [area] — that aligns closely with my background, which includes:
+
+• NCLEX pharmacology labs, clinical judgment scenarios, and medical billing simulations built in HTML/JS + Articulate Storyline 360
+• ${role} experience at CUNY LaGuardia Community College and NYC College of Technology
+• Original curriculum architecture across healthcare, nursing, STEM, adult ed, and workforce development
+
+I design the curriculum and code the platform — from learning objectives to deployed interactive simulations. Live demos available.
+
+I'd love 15 minutes to show you a few of my platforms and learn more about what your team is building.
+
+Best,
+Hilary Melika Homaii
+hilaryhomaii@gmail.com | Portfolio & live demos available upon request | Astoria, NY`;
+  document.getElementById('email-output').textContent = email;
+}
+
+function copyEmailOutput() {
+  var text = document.getElementById('email-output').textContent;
+  navigator.clipboard.writeText(text).then(function(){ toast('Email copied to clipboard!','success'); });
+}
+
+// ══════════════════════════════════════
+// UTILITIES
+// ══════════════════════════════════════
+function copyText(text, el) {
+  navigator.clipboard.writeText(text).then(function(){
+    toast('Copied to clipboard!','success');
+    if(el){ el.style.borderColor='var(--g)'; setTimeout(function(){ el.style.borderColor=''; },1500); }
+  });
+}
+
+var toastTimer;
+function toast(msg, type) {
+  var el = document.getElementById('toast');
+  var ml = document.getElementById('toast-msg');
+  el.className = 'toast show ' + (type||'success');
+  ml.textContent = msg;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ el.classList.remove('show'); }, 2800);
+}
+
+// ══════════════════════════════════════
+// INIT
+// ══════════════════════════════════════
+renderJobs();
+renderQA();
+renderTasks();
+calcUpdate();
+generateEmail();
+</script>
+</body>
+</html>
